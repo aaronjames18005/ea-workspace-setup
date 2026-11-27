@@ -1,6 +1,6 @@
 # Executive Assistant Workspace Setup
 
-A Claude Code skill that builds a complete personal executive-assistant workspace in any folder. It reproduces the setup from the video "Turn Claude Code Into Your Executive Assistant in 27 Mins", with the Perplexity dependency replaced by a free, keyless research stack: DuckDuckGo Lite for search and Jina Reader for page text.
+A Claude Code skill that builds a complete personal executive-assistant workspace in any folder. The setup is a free, keyless research stack: DuckDuckGo Lite for search and Jina Reader for page text.
 
 No API key, account or card is needed for research.
 
