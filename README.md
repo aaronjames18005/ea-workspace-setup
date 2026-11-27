@@ -1,62 +1,32 @@
-# Executive Assistant Workspace Setup
+# EA Workspace Setup
 
-A Claude Code skill that builds a complete personal executive-assistant workspace in any folder. The setup is a free, keyless research stack: DuckDuckGo Lite for search and Jina Reader for page text.
+> Status: Active utility.
 
-No API key, account or card is needed for research.
+A keyless Claude Code skill for creating an executive-assistant workspace. It scaffolds a local folder with a `CLAUDE.md`, context files, working rules, a research skill and sub-agent, and a local Git repository. No API keys, accounts, or paid services are required.
 
-## Install
+## Architecture
 
-Clone this repository into your Claude Code skills directory:
-
-```
-git clone https://github.com/aaronjames18005/ea-workspace-setup.git ~/.claude/skills/ea-workspace-setup
-```
-
-Then restart Claude Code so it picks up the new skill.
-
-## Use
-
-In Claude Code, run `/ea-workspace-setup`, or just ask it to set up an executive assistant workspace. The skill will:
-
-1. Ask where to put the workspace (default `~/Desktop/EA demo`).
-2. Copy the bundled template into that folder.
-3. Interview you in six sections, or use context you have already given, and fill the placeholders.
-4. Check for Claude Code and VS Code, and install the VS Code extension if needed.
-5. Verify the free research script works.
-6. Initialise a local git repo with `.env` ignored.
-
-Nothing is pushed online without your permission.
-
-## What the workspace contains
-
-```
-CLAUDE.md                       short brain; points to everything else
-me.md / work.md / team.md       who you are, your work, key people
-contexts/                       current priorities, goals and milestones
-decisions/log.md                dated decisions with reasoning
-projects/                       one folder and README per active project
-references/                     SOPs and source material
-templates/                      onboarding prompt, session summary, reference example
-archives/                       old material
-scripts/free_research.py        keyless research script
-.claude/rules/                  communication style
-.claude/skills/research/        deep research procedure
-.claude/agents/research-agent.md  quick research sub-agent (haiku)
+```mermaid
+flowchart LR
+  Skill[EA workspace skill] --> Template[Template files]
+  Template --> Brain[CLAUDE.md + context]
+  Template --> Rules[Communication rules]
+  Template --> Research[Research skill + agent]
+  Template --> Workspace[Local Git repository]
+  Research --> FreeSources[Keyless web sources]
 ```
 
-## Research workflow
+## What it creates
 
-- Deep research: the `research` skill loads your context, runs `scripts/free_research.py "query" --results 8 --pages 3`, and saves a sourced report to `projects/research/YYYY-MM-DD-topic.md`.
-- Quick research: delegate to the `research-agent` sub-agent.
+- `CLAUDE.md` as the workspace operating guide
+- context files for priorities, goals, milestones, team, and work
+- reusable communication rules
+- a research skill and research-agent sub-agent
+- session-summary and onboarding templates
+- a local Git repository with no remote dependency
 
-Both keep claims tied to the URLs returned by the script.
+## Usage
 
-## Requirements
+Install the skill in Claude Code, then ask it to set up an executive-assistant workspace in a target folder. The generated workspace is local Markdown that you own.
 
-- Claude Code CLI
-- Python 3 (for the research script)
-- Optional: VS Code with the `anthropic.claude-code` extension
-
-## Notes
-
-The bundled template carries defaults for a class 9 teacher in India who works in English. The skill updates those when your answers differ. Placeholders written as `[Add ...]` or `[Fill in: ...]` are intentional; fill them or leave them as prompts.
+Built by [Aaron James](https://www.linkedin.com/in/aaron-james-9703a6388/).
